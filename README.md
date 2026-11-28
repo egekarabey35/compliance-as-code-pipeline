@@ -15,10 +15,14 @@ The main project and its detailed documentation are located in the [compliance-a
 
 ## Notes for reviewers
 
-The workflow file is currently stored inside the subdirectory, not in the repository-root .github/workflows directory. Its presence does not establish that GitHub Actions automatically runs it on repository events.
+The full cloud pipeline is stored in the subdirectory and is not automatically triggered from there. A separate [root offline policy-test workflow](.github/workflows/policy-tests.yml) runs Conftest positive and negative fixtures plus audit-generator unit tests on pushes and pull requests.
 
 The workflow configuration refers to example cloud resources that require configuration before end-to-end execution. This is an educational implementation and does not constitute an independently verified compliance audit.
 
 Other top-level folders contain runtime-security examples; the [separate Falco repository](https://github.com/egekarabey35/falco-runtime-security) documents that work.
 
 Please inspect the linked subdirectory for the compliance implementation.
+
+## Verification evidence and troubleshooting
+
+See the [verification and runbook](docs/verification-and-runbook.md) for successful CI links, reviewed checks, limitations and diagnostic steps.
